@@ -17,7 +17,7 @@ public class UserDTO {
     @NotBlank(message = "Password cannot be null")
     private String password;
 
-    @NotBlank(message = " cannot be null")
+    @NotBlank(message = "Role cannot be null")
     private String role;
 
     @NotBlank(message=" Email cannot be null")

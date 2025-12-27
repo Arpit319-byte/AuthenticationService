@@ -64,7 +64,7 @@ public class User {
     @PreUpdate
     protected void onUpdate() {
         updatedAt = LocalDateTime.now();
-        lastLoginAt = LocalDateTime.now();
+        // lastLoginAt should only be updated explicitly on login, not on every update
     }   
 
 

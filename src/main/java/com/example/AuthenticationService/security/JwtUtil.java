@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -13,8 +14,11 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    private final String SECRET = "my-super-secret-key-my-super-secret-key";
-    private final long EXPIRATION = 1000 * 60 * 15; // 15 minutes
+    @Value("${jwt.secret}")
+    private String SECRET;
+
+    @Value("${jwt.expiration}")
+    private long EXPIRATION;
 
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(SECRET.getBytes());
@@ -35,7 +39,15 @@ public class JwtUtil {
     }
 
     public boolean isTokenValid(String token) {
-        return !getClaims(token).getExpiration().before(new Date());
+        try {
+            return !getClaims(token).getExpiration().before(new Date());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean validateToken(String token) {
+        return isTokenValid(token);
     }
 
     private Claims getClaims(String token) {
